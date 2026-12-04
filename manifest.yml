@@ -1,0 +1,109 @@
+modules:
+  jira:projectPage:
+    - key: triage-lens-project-page
+      resource: main
+      resolver:
+        function: resolver
+      render: native
+      title: Triage Lens
+  jira:issuePanel:
+    - key: triage-lens-issue-panel
+      resource: panel
+      resolver:
+        function: resolver
+      render: native
+      title: Triage Lens
+      icon: https://developer.atlassian.com/platform/forge/images/icons/issue-panel-icon.svg
+  rovo:mcp:
+    - key: triage-lens-mcp
+      name: Triage Lens MCP
+      tools:
+        - get-stale-issues
+        - get-issue-readiness
+        - get-triage-summary
+  action:
+    - key: get-stale-issues
+      name: Get stale Jira issues
+      function: mcpStaleIssues
+      actionVerb: GET
+      description: >
+        List the most stuck Jira issues in a project, scored 0-100 for
+        readiness, with the reason for every deduction. Use it when a user
+        asks what is stuck, what needs triage, or what to discuss in standup.
+      inputs:
+        projectKey:
+          title: Project key
+          type: string
+          required: false
+          description: Jira project key, for example DEMO. Omit to scan all accessible projects.
+        staleDays:
+          title: Stale threshold (days)
+          type: integer
+          required: false
+          description: Issues untouched longer than this count as stale. Default 14.
+        maxResults:
+          title: Max results
+          type: integer
+          required: false
+          description: Maximum issues to return. Default 10, max 50.
+    - key: get-issue-readiness
+      name: Get a Jira issue readiness score
+      function: mcpIssueReadiness
+      actionVerb: GET
+      description: >
+        Score one Jira issue 0-100 for readiness to ship, with the reason
+        for every deduction (no owner, stale, blocked, missing description
+        or due date). Use it when a user asks whether a specific issue is
+        ready, blocked, or what is wrong with it.
+      inputs:
+        issueKey:
+          title: Issue key
+          type: string
+          required: true
+          description: Jira issue key, for example DEMO-102.
+    - key: get-triage-summary
+      name: Get a project triage summary
+      function: mcpTriageSummary
+      actionVerb: GET
+      description: >
+        Summarise a Jira project's triage state: total open issues, average
+        readiness score, counts by risk band, and the five most stuck issues.
+        Use it when a user asks for a project health overview or standup summary.
+      inputs:
+        projectKey:
+          title: Project key
+          type: string
+          required: false
+          description: Jira project key, for example DEMO. Omit to summarise all accessible projects.
+  function:
+    - key: resolver
+      handler: index.handler
+    - key: mcpStaleIssues
+      handler: mcp.getStaleIssues
+    - key: mcpIssueReadiness
+      handler: mcp.getIssueReadiness
+    - key: mcpTriageSummary
+      handler: mcp.getTriageSummary
+resources:
+  - key: main
+    path: src/frontend/index.jsx
+  - key: panel
+    path: src/frontend/panel.jsx
+permissions:
+  scopes:
+    - read:jira-work
+    - write:jira-work
+    - read:issue:jira
+    - storage:app
+app:
+  # Registered 2026-12-04 with Tony's Atlassian account (08115tony@gmail.com),
+  # Developer Space "Tony Chen" (85076e3f-2842-43f5-9b6a-5fe7c3ba4e38).
+  id: ari:cloud:ecosystem::app/79592134-a56d-43cb-a559-fbaaaa37dc06
+  runtime:
+    name: nodejs24.x
+    memoryMB: 256
+    architecture: arm64
+  rovo:
+    tag: triage
+    description: Score Jira issues for readiness and list what is stuck, with reasons.
+    keywords: ["triage", "jira-readiness", "stale-issues", "standup"]
