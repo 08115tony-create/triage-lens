@@ -65,22 +65,34 @@ python3 -m http.server 8931
 # open http://localhost:8931/demo/index.html
 ```
 
-## Deploy (needs Tony's Atlassian account — NOT done yet)
+## Deploy (done — live in production, v2.3.0)
 
 ```bash
 npm install -g @forge/cli@latest
 forge login
 cd triage-lens
-forge register        # replaces the placeholder app ID in manifest.yml
+forge register        # done 2026-12-04 — real app ID below, placeholder replaced
 forge deploy -e production
-forge install --site <your-site>.atlassian.net --product jira -e production
+forge install --site 08115tony.atlassian.net --product jira -e production
 # then: forge install:list → create an installation (share) link for judges
 forge lint            # requires login; not yet run
 ```
 
-Known limits (honest): `forge lint` / `forge deploy` / live-Jira testing have
-NOT been run — they need Tony's Atlassian developer account and a Jira Cloud
-site. The scoring engine, manifest YAML, JSX/JS syntax (esbuild), and
-`@forge/react` component names (checked against installed type definitions)
-are verified. The app ID in `manifest.yml` is a placeholder and must be
-replaced by `forge register`.
+Deployed and verified 2026-12-04:
+- App ID: `ari:cloud:ecosystem::app/79592134-a56d-43cb-a559-fbaaaa37dc06`
+  (Developer Space "Tony Chen", account 08115tony@gmail.com)
+- Production deploy v2.3.0, installed on Jira Cloud site
+  `https://08115tony.atlassian.net`
+- Live-Jira test on project TL (3 issues): TL-1 95, TL-2 85, TL-3 95,
+  average 92/100 — dashboard, filters, and issue panel all verified in
+  the browser
+- Judges installation link generated (distribution: sharing with anyone)
+- Submitted to Codegeist 2026 on Devpost 2026-12-04:
+  https://devpost.com/software/triage-lens-jira-issue-readiness-stale-work-radar
+- Demo video (78 s, public): https://www.youtube.com/watch?v=1vrFGm9KwdE
+
+Known limits (honest): `forge lint` has NOT been run yet — it needs the
+Atlassian API token at login time. Everything else above is done and
+verified: the scoring engine, manifest YAML, JSX/JS syntax (esbuild),
+`@forge/react` component names (checked against installed type definitions),
+production deploy, and live-Jira testing.
