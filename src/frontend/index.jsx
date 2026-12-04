@@ -69,17 +69,17 @@ const App = () => {
           <Text>Live Jira data was unavailable or the project is empty, so this view shows realistic sample issues. Toggle Demo off to reload live data.</Text>
         </SectionMessage>
       )}
-      <Button text={demo ? 'Show live Jira data' : 'Show demo data'} onClick={toggleDemo} />
-      <Button text={`Stale threshold: ${data.settings?.staleDays || 14} days (tap to change)`} onClick={cycleThreshold} />
-      <Button text="Refresh" onClick={() => load(demo)} />
+      <Button onClick={toggleDemo}>{demo ? 'Show live Jira data' : 'Show demo data'}</Button>
+      <Button onClick={cycleThreshold}>{`Stale threshold: ${data.settings?.staleDays || 14} days (tap to change)`}</Button>
+      <Button onClick={() => load(demo)}>Refresh</Button>
       <Text>Filter:</Text>
       {FILTERS.map((f) => (
-        <Button key={f.key} text={`${f.label}${filter === f.key ? ' ✓' : ''}`} onClick={() => setFilter(f.key)} />
+        <Button key={f.key} onClick={() => setFilter(f.key)}>{`${f.label}${filter === f.key ? ' ✓' : ''}`}</Button>
       ))}
       {issues.length === 0 && <Text>No issues in this filter. Try “All issues”.</Text>}
       {issues.map((issue) => (
         <SectionMessage key={issue.key} title={`${issue.key} — ${issue.summary}`} appearance="information">
-          <Lozenge text={`${issue.score}/100 · ${issue.label}`} appearance={TONE[issue.band]} />
+          <Lozenge appearance={TONE[issue.band]}>{`${issue.score}/100 · ${issue.label}`}</Lozenge>
           <Text>{`${issue.status} · ${issue.priority} · ${issue.assignee ? `Owner: ${issue.assignee}` : 'No owner'} · Updated ${issue.updatedDays ?? '?'}d ago`}</Text>
           {issue.reasons.map((r) => <Text key={r}>{`• ${r}`}</Text>)}
         </SectionMessage>

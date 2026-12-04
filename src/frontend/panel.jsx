@@ -25,13 +25,13 @@ const App = () => {
   return (
     <React.StrictMode>
       <Heading size="medium">{`${issue.key} — readiness ${issue.score}/100`}</Heading>
-      <Lozenge text={issue.label} appearance={TONE[issue.band]} />
+      <Lozenge appearance={TONE[issue.band]}>{issue.label}</Lozenge>
       <Text>{`${issue.status} · ${issue.priority} · ${issue.assignee ? `Owner: ${issue.assignee}` : 'No owner'}`}</Text>
       {issue.demoMode && <Text>Demo data — live Jira issue could not be read.</Text>}
       {issue.reasons.length === 0
         ? <Text>No blockers detected. This issue looks ready to ship.</Text>
         : issue.reasons.map((r) => <Text key={r}>{`• ${r}`}</Text>)}
-      <Button text="Post triage summary as a Jira comment" onClick={postComment} />
+      <Button onClick={postComment}>Post triage summary as a Jira comment</Button>
       {posted && <Text>{posted}</Text>}
     </React.StrictMode>
   );
